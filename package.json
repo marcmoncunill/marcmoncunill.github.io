@@ -8,6 +8,8 @@
     "start": "node scripts/serve.mjs",
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/check-publication.mjs",
+    "build:seo": "node scripts/build-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "publication": "node scripts/publication.mjs",
     "setup:publication": "git config core.hooksPath .githooks"
   },

@@ -38,4 +38,12 @@ Treballa i previsualitza localment a `work`. La branca `main` es reserva per a l
 
 `npm run check` valida els recursos i la preparació per publicar. `node scripts/publication.mjs prepare` crea un checkpoint local per revisar: no envia res a GitHub. Després d’una clonació, `npm run setup:publication` activa el bloqueig local de publicacions no aprovades.
 
+## HTML inicial i SEO
+
+Les plantilles dels projectes continuen als mateixos fitxers JavaScript. `npm run build:seo` les renderitza sense navegador ni dependències en 13 documents HTML amb URLs pròpies. La navegació amb History API conserva els efectes i els antics enllaços amb `#/`. Els recursos compartits es resolen des de l’arrel del mateix servidor; les previsualitzacions locals continuen funcionant.
+
+Després d’editar continguts, la capçalera compartida o les metadades de `dist/seo-data.js`, executa `npm run build:seo` i després `npm run check`. La validació rebutja pàgines generades desactualitzades abans de publicar. No s’ha de modificar manualment l’HTML generat dels interiors. `sitemap.xml` conté només les 13 URLs reals; els fragments per anar a una secció no són pàgines independents.
+
+Conserva sempre `dist/googlecac1a0485b0ffc84.html` exactament com està: és el fitxer de verificació de Google Search Console. Les dades estructurades identifiquen Marc com a estudiant a ESDAPC La Llotja i només enllacen el perfil d’Instagram existent.
+
 Les còpies de proves, els informes locals i les credencials s’exclouen del repositori. Les llicències de les biblioteques del component Shadow Set es conserven amb els seus fitxers originals.

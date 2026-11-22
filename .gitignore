@@ -15,6 +15,8 @@
 scripts/*
 !scripts/serve.mjs
 !scripts/build-responsive-images.py
+!scripts/build-seo.mjs
+!scripts/check-seo.mjs
 !scripts/check-publication.mjs
 !scripts/publication.mjs
 !scripts/guard-push.mjs

@@ -22,14 +22,15 @@ function focusContent(target=main){
   target.focus({preventScroll:true});
 }
 
-function isAboutHash(hash=location.hash){return hash==='#/sobre-mi'||hash==='#/#about';}
-function sectionFromHash(hash=location.hash){
+function portfolioRoute(){return window.portfolioSEO?.routeHash()||location.hash;}
+function isAboutHash(hash=portfolioRoute()){return hash==='#/sobre-mi'||hash==='#/#about';}
+function sectionFromHash(hash=portfolioRoute()){
   return hash.match(/^#\/#(work|experimentacio)$/)?.[1]||null;
 }
 
 function scrollToDestination(focus=false,smooth=false){
   const section=sectionFromHash();
-  const target=section?document.getElementById(section):(window.portfolioWorkshops?.destination(location.hash)||(location.hash.endsWith('/lectura')?document.querySelector('.publication-controls'):null));
+  const target=section?document.getElementById(section):(window.portfolioWorkshops?.destination(portfolioRoute())||(portfolioRoute().endsWith('/lectura')?document.querySelector('.publication-controls'):null));
   if(target)target.scrollIntoView({behavior:smooth&&!reducedMotion?'smooth':'instant',block:'start'});
   else window.scrollTo({top:0,behavior:smooth&&!reducedMotion?'smooth':'instant'});
   if(focus)focusContent(target?.querySelector('h2')||target||main.querySelector('h1')||main);
@@ -37,7 +38,7 @@ function scrollToDestination(focus=false,smooth=false){
 
 function markNavigation(){
   const section=sectionFromHash();
-  const experiment=location.hash.startsWith('#/experimentacio/');
+  const experiment=portfolioRoute().startsWith('#/experimentacio/');
   document.querySelectorAll('[data-nav]').forEach(link=>{
     const active=isAboutHash()?link.dataset.nav==='about':section===link.dataset.nav||(document.body.classList.contains('project-page')&&link.dataset.nav===(experiment?'experimentacio':'work'));
     if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
@@ -131,7 +132,7 @@ let a3WheelFrame=0,a3WheelTarget=0,a3WheelTime=0;
 function stopA3Wheel(){cancelAnimationFrame(a3WheelFrame);a3WheelFrame=0;a3WheelTime=0;if(a3ScrollDebug)document.documentElement.dataset.a3WheelActive='false';}
 function stepA3Wheel(now){
   a3WheelFrame=0;
-  if(!location.hash.startsWith('#/project/a3-collection')||document.hidden||document.querySelector('dialog[open]')){stopA3Wheel();return;}
+  if(!portfolioRoute().startsWith('#/project/a3-collection')||document.hidden||document.querySelector('dialog[open]')){stopA3Wheel();return;}
   const dt=a3WheelTime?Math.min(40,now-a3WheelTime):16;a3WheelTime=now;
   const limit=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   a3WheelTarget=Math.max(0,Math.min(limit,a3WheelTarget));
@@ -163,7 +164,7 @@ function slowProjectWheel(event){
   }
   const unit=event.deltaMode===1?16:event.deltaMode===2?innerHeight:1;
   const limit=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  const a3=location.hash.startsWith('#/project/a3-collection');
+  const a3=portfolioRoute().startsWith('#/project/a3-collection');
   if(a3&&a3ScrollDebug){
     const d=document.documentElement.dataset;
     d.a3WheelInput=String((Number(d.a3WheelInput)||0)+event.deltaY*unit);
@@ -186,7 +187,7 @@ let routeSerial=0;
 async function render(){
   const routeToken=++routeSerial;
   stopA3Wheel();
-  const hash=location.hash;
+  const hash=portfolioRoute();
   const id=hash.match(/^#\/(?:project|experimentacio)\/([^/]+)/)?.[1];
   const p=projects.find(item=>item.id===id)||window.portfolioWorkshops?.items.find(item=>item.id===id);
   const isPublication=hash.startsWith('#/experimentacio/nous-materials');
@@ -210,8 +211,9 @@ async function render(){
   routeAnimation?.cancel();
   document.body.classList.toggle('project-page',!!p||isPublication||isAbout);
   if(preparedShadow){main.replaceChildren(preparedShadow.article);preparedShadow.host.remove();}
-  else main.innerHTML=isAbout?aboutPage():isPublication?publication():p?(p.id==='a3-collection'?a3():projectDetail(p,productProjects.indexOf(p))):home();
+  else if(hasRendered||main.dataset.seoView!==view||!main.firstElementChild)main.innerHTML=isAbout?aboutPage():isPublication?publication():p?(p.id==='a3-collection'?a3():projectDetail(p,productProjects.indexOf(p))):home();
   document.title=isAbout?'Sobre mi — Marc Moncunill':isPublication?`${publicationTitle} — Marc Moncunill`:p?`${p.title} — Marc Moncunill`:'Marc Moncunill — Product Design Portfolio';
+  window.portfolioSEO?.update(hash);
   reserveImageDimensions();setupGravity();window.portfolioCover?.mount();window.portfolioFeatured?.mount();
   if(p?.id==='mirall-fusta')setupMirrorMotion();
   if(p?.id==='rebrot')window.portfolioGarden?.mount();
@@ -228,7 +230,9 @@ async function render(){
 
 window.addEventListener('scroll',scheduleScroll,{passive:true});
 window.addEventListener('resize',()=>{heroHeight=hero?.offsetHeight||0;lastGravity=-1;scheduleScroll();},{passive:true});
-window.addEventListener('hashchange',render);
+// A history traversal can emit both popstate and hashchange. Render once per URL.
+let lastRouteURL=location.href;
+window.addEventListener('hashchange',()=>{if(location.href===lastRouteURL)return;lastRouteURL=location.href;render();});
 motionPreference.addEventListener('change',()=>{
   reducedMotion=motionPreference.matches;
   gravityChoice=null;syncGravityControl();
@@ -247,15 +251,17 @@ document.addEventListener('click',event=>{
   const anchor=event.target.closest('a');
   if(anchor&&(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return;
   const href=anchor?.getAttribute('href');
-  if(href==='#main'){
+  if(href==='#main'||anchor?.dataset.pageAnchor==='main'){
     event.preventDefault();focusContent(main);return;
   }
-  if(href==='#top'){
+  if(href==='#top'||anchor?.dataset.pageAnchor==='top'){
     event.preventDefault();window.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'});focusContent(header.querySelector('.wordmark'));return;
   }
-  if(anchor&&href===location.hash){
+  const linkedRoute=window.portfolioSEO?.linkRoute(anchor);
+  if(anchor&&(href===portfolioRoute()||linkedRoute&&linkedRoute===portfolioRoute())){
     event.preventDefault();scrollToDestination(true,true);return;
   }
+  if(anchor&&linkedRoute){event.preventDefault();window.portfolioSEO.navigate(anchor);return;}
   const target=event.target.closest('[data-image]');
   if(target){
     const img=dialog.querySelector('img');

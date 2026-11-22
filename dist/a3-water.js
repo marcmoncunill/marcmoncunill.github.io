@@ -409,7 +409,7 @@
   function sourcesCount(){return [...rack.children].filter(t=>getComputedStyle(t).display!=='none').length;}
  }
  window.portfolioA3Water={
-  mount(){this.unmount();if(!location.hash.startsWith('#/project/a3-collection'))return;const article=document.querySelector('main>.project');if(article&&document.createElement('canvas').getContext('2d'))active=create(article);},
+  mount(){this.unmount();if(!(window.portfolioSEO?.routeHash()||location.hash).startsWith('#/project/a3-collection'))return;const article=document.querySelector('main>.project');if(article&&document.createElement('canvas').getContext('2d'))active=create(article);},
   unmount(){active?.destroy();active=null;},
   debug(){return active?.state()||null;}
  };

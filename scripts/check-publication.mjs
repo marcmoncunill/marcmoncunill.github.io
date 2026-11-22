@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { checkSEO } from './check-seo.mjs';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
 const slash=value=>value.split(path.sep).join('/');
@@ -16,11 +17,12 @@ export function checkPublication(){
  walk(dist);files.sort((a,b)=>{const x=slash(path.relative(dist,a)),y=slash(path.relative(dist,b));return x<y?-1:x>y?1:0;});
  const paths=new Set(files.map(file=>slash(path.relative(dist,file))));
  const digest=crypto.createHash('sha256');let bytes=0,references=0;
+ const htmlBases=new Set();
  function checkRef(from,value){
   if(!value||/^(?:data:|https?:|mailto:|tel:|#|blob:)/i.test(value)||value.includes('${'))return;
   const clean=decodeURIComponent(value.split(/[?#]/)[0]);if(!clean)return;
-  if(clean.startsWith('/')){errors.push(`Root-relative URL in ${from}: ${clean}`);return;}
-  const target=path.posix.normalize(path.posix.join(path.posix.dirname(from),clean));
+  let target=path.posix.normalize(clean.startsWith('/')?clean.slice(1):path.posix.join(htmlBases.has(from)?'':path.posix.dirname(from),clean));
+  if(clean.endsWith('/')||target==='.')target=(target==='.'?'':target.replace(/\/$/,'' )+'/')+'index.html';
   if(!paths.has(target))errors.push(`Missing or wrong-case resource in ${from}: ${clean}`);
   references++;
  }
@@ -34,7 +36,10 @@ export function checkPublication(){
   const text=data.toString('utf8');
   if(secretPatterns.some(pattern=>pattern.test(text)))errors.push(`Potential credential in ${rel}`);
   if(!rel.includes('/vendor/')&&/(?:C:[\\/]Users[\\/]|file:\/\/\/|\/Users\/|\/home\/)/i.test(text))errors.push(`Local private path in ${rel}`);
-  if(/\.html$/.test(rel))for(const match of text.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g))checkRef(rel,match[1]);
+  if(/\.html$/.test(rel)){
+   if(/<base href="\/">/.test(text))htmlBases.add(rel);
+   for(const match of text.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g))checkRef(rel,match[1]);
+  }
   if(/\.css$/.test(rel))for(const match of text.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g))checkRef(rel,match[1]);
   if(/\.js$/.test(rel)&&!rel.includes('/vendor/'))for(const match of text.matchAll(/\b(?:from\s*|import\s*\(|new\s+URL\s*\()\s*["']([^"']+)["']/g))checkRef(rel,match[1]);
  }
@@ -91,10 +96,11 @@ export function checkPublication(){
  }
  const tracked=spawnSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'});
  if(tracked.status===0)for(const name of tracked.stdout.split('\0').filter(Boolean)){
-  const allowed=/^(?:dist\/|\.github\/|\.githooks\/|scripts\/(?:serve\.mjs|build-responsive-images\.py|check-publication\.mjs|publication\.mjs|guard-push\.mjs)$|(?:\.gitignore|\.gitattributes|AGENTS\.md|README\.md|PUBLICACIO\.md|publication\.config\.json|package\.json|SOURCE-MANIFEST-V29\.json|OBRIR-PORTAFOLI\.cmd)$)/.test(name);
+  const allowed=/^(?:dist\/|\.github\/|\.githooks\/|scripts\/(?:serve\.mjs|build-responsive-images\.py|build-seo\.mjs|check-seo\.mjs|check-publication\.mjs|publication\.mjs|guard-push\.mjs)$|(?:\.gitignore|\.gitattributes|AGENTS\.md|README\.md|PUBLICACIO\.md|publication\.config\.json|package\.json|SOURCE-MANIFEST-V29\.json|OBRIR-PORTAFOLI\.cmd)$)/.test(name);
   if(!allowed)errors.push(`Private or unapproved source tracked by Git: ${name}`);
  }
  if(errors.length)throw new Error(errors.join('\n'));
+ checkSEO();
  return {files:files.length,bytes,references,distDigest:digest.digest('hex')};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -15,7 +15,7 @@
  function warm(){return Promise.all([prepare(),models()]);}
  // Load the local code on intent, without creating a scene or retaining GPU resources.
  function onProjectIntent(event){
-  if(event.target.closest?.('a[href="#/project/the-shadow-set"]'))warm().catch(()=>{});
+  if(event.target.closest?.('a[href="#/project/the-shadow-set"],a[href="/project/the-shadow-set/"]'))warm().catch(()=>{});
  }
  document.addEventListener('pointerover',onProjectIntent,{passive:true});
  document.addEventListener('focusin',onProjectIntent);
@@ -28,7 +28,7 @@
   },{rootMargin:'400px 0px'});
   const watchLinks=()=>{
    links.disconnect();if(componentPromise&&modelsPromise)return;
-   document.querySelectorAll('main a[href="#/project/the-shadow-set"]').forEach(link=>links.observe(link));
+   document.querySelectorAll('main a[href="#/project/the-shadow-set"],main a[href="/project/the-shadow-set/"]').forEach(link=>links.observe(link));
   };
   new MutationObserver(watchLinks).observe(document.querySelector('main'),{childList:true});
   watchLinks();
