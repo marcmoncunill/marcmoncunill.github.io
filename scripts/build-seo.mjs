@@ -26,7 +26,7 @@ export function collectArtifacts(){
   .replace(/<body(?:\s[^>]*)?>/,'<body>')
   .replace(/<main\b[^>]*>[\s\S]*?<\/main>/,'<main id="main" tabindex="-1"></main>');
  if(!shell.includes('src="seo-data.js'))shell=shell.replace('  <script src="image-data.js','  <script src="seo-data.js?v=seo-r28" defer></script>\n  <script src="seo.js?v=seo-r28" defer></script>\n  <script src="image-data.js');
- for(const file of ['app.js','interactions.js','a3-water.js','shadow-entry.js','seo-data.js','seo.js']){
+ for(const file of ['app.js','interactions.js','a3-water.js','shadow-entry.js','seo-data.js','seo.js','about.css','a3-water.css','garden-project.css','contrapposto.css','workshop-projects.js','workshop-projects.css','image-data.js','editorial.css','amazon-dock.js','garden-project.js']){
   const version=crypto.createHash('sha256').update(read(file)).digest('hex').slice(0,12);
   shell=shell.replace(new RegExp(file.replaceAll('.','\\.')+'\\?v=[^"\\s]+'),file+'?v='+version);
  }

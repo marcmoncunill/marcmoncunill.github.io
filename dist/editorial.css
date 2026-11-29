@@ -42,14 +42,14 @@ a,button{touch-action:manipulation}
 dialog{overscroll-behavior:contain}
 main h2[tabindex='-1']:focus{outline:0} /* Non-interactive anchor destinations receive semantic focus; links and buttons keep their visible focus outlines. */
 @media(min-width:701px){
- .project:not(.a3-water-case):not(.amazon-dock-case):not(.mirror-case)>.project-opening{min-height:min(740px,calc(100svh - 112px));padding-top:20px}
- .project:not(.a3-water-case):not(.amazon-dock-case):not(.mirror-case)>.project-summary{padding:72px 3.5vw 88px;grid-template-columns:34% 52%;justify-content:space-between;gap:0}
- .project:not(.a3-water-case):not(.amazon-dock-case):not(.mirror-case)>.project-section{padding-inline:3.5vw}
+ .project:not(.a3-editorial):not(.amazon-dock-case):not(.mirror-case)>.project-opening{min-height:min(740px,calc(100svh - 112px));padding-top:20px}
+ .project:not(.a3-editorial):not(.amazon-dock-case):not(.mirror-case)>.project-summary{padding:72px 3.5vw 88px;grid-template-columns:34% 52%;justify-content:space-between;gap:0}
+ .project:not(.a3-editorial):not(.amazon-dock-case):not(.mirror-case)>.project-section{padding-inline:3.5vw}
 }
 @media(max-width:1000px) and (min-width:701px){
  .project:not(.workshop-case) .project-opening:not(.dock-opening) .project-title-row h1{font-size:clamp(42px,5.2vw,60px)}
  .project.publication .project-opening:not(.dock-opening) .project-title-row h1{font-size:clamp(32px,4.4vw,44px)}
- .project:not(.a3-water-case):not(.amazon-dock-case):not(.mirror-case)>.project-opening{min-height:480px;padding-top:0}
+ .project:not(.a3-editorial):not(.amazon-dock-case):not(.mirror-case)>.project-opening{min-height:480px;padding-top:0}
  .project-opening .project-deck{font-size:17px}
  .project-summary>div>p,.project-section .section-heading p{font-size:17px}
  .dock-copy>p,.dock-interactions .dock-copy>p{font-size:16px}

@@ -1,4 +1,4 @@
-/* A³ only. The original case and all other routes keep their own styling. */
+/* A³ only. Legacy water styles below are inactive; r32 uses a static CAD rack. */
 .project.a3-water-case{position:relative;isolation:isolate;background:#fff}
 .a3-water-case>.a3-water-layer{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;user-select:none}
 .a3-water-case>:not(.a3-water-layer){position:relative;z-index:1}
@@ -109,6 +109,66 @@
 .a3-context-terracotta .image-button img{transform:scale(1.06);transform-origin:50% 60%}
 @media(min-width:701px){
  .a3-editorial .a3-context{margin-top:120px;margin-bottom:110px}
+}
+
+/* r32 — larger opening, static finishes, shorter model rhythm and final publication. */
+.a3-editorial .project-opening{min-height:0;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center;padding:16px 3.5vw 44px}
+.a3-editorial .project-opening .project-hero{width:100%;margin:0;justify-self:end}
+.a3-editorial .project-opening .project-hero img{width:100%;height:auto;max-height:none;object-fit:contain}
+.a3-editorial .project-summary{padding:24px 3.5vw 40px;grid-template-columns:34% 52%;justify-content:space-between;gap:0}
+.a3-editorial .project-section{margin:76px 0}
+.a3-editorial .a3-section-intro{grid-template-columns:42% 47%;margin-bottom:32px}
+.a3-finish-rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(14px,3vw,44px);height:150px;margin:32px 3.5vw 54px;align-items:center;user-select:none}
+.a3-finish-tap{min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
+.a3-finish-tap img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.a3-models-heading{margin:0}
+.a3-editorial .a3-model-row{grid-template-columns:32% 48%;margin:46px 0 76px}
+.a3-editorial .a3-model-row.is-reversed{grid-template-columns:48% 32%}
+.a3-model-copy{max-width:620px}
+.a3-model-copy h2{font-size:clamp(30px,2.9vw,44px);margin-bottom:20px}
+.a3-model-copy>p:not(.a3-model-kind){max-width:42ch}
+.a3-action{grid-template-columns:minmax(0,1fr) 180px;gap:22px;margin-top:24px}
+.a3-action .image-button img{max-height:240px;mix-blend-mode:multiply}
+.a3-book-grid{grid-template-columns:40% 54%}
+.a3-book-left{display:grid;gap:24px}
+.a3-book-left .a3-book-detail{width:86%;justify-self:start}
+.a3-editorial .a3-development .a3-section-intro{margin-bottom:56px}
+.a3-sketch-grid{column-count:3;column-gap:22px}
+.a3-sketch-grid>figure{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0 0 18px}
+.a3-sketch-grid .image-button{width:100%;border-radius:0}
+.a3-sketch-grid .image-button img{max-height:none;object-fit:contain;mix-blend-mode:multiply}
+@media(max-width:1000px) and (min-width:701px){
+ .a3-editorial .project-opening{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding-bottom:36px}
+ .a3-finish-rack{height:115px;gap:12px;margin-bottom:44px}
+ .a3-editorial .a3-model-row{grid-template-columns:34% 53%;margin-bottom:64px}
+ .a3-editorial .a3-model-row.is-reversed{grid-template-columns:53% 34%}
+ .a3-action{grid-template-columns:minmax(0,1fr) 140px;gap:16px}
+}
+@media(max-width:700px){
+ .a3-editorial .project-opening{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:0 5vw 34px}
+ .a3-editorial .project-opening .project-hero{width:100%;align-self:center}
+ .a3-editorial .project-opening .project-hero img{max-height:none}
+ .a3-editorial .project-summary{padding:0 5vw 24px}
+ .a3-editorial .project-section{margin:52px 0}
+ .a3-editorial .a3-section-intro{margin-bottom:26px}
+ .a3-finish-rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;height:104px;margin:24px 5vw 36px}
+ .a3-finish-tap:nth-child(n+6){display:none}
+ .a3-editorial .a3-model-row,.a3-editorial .a3-model-row.is-reversed{gap:24px;margin:32px 0 58px}
+ .a3-model-photo{width:min(84%,290px)}
+ .a3-model-row.is-reversed .a3-model-photo{align-self:flex-end}
+ .a3-model-copy h2{font-size:32px;margin-bottom:18px}
+ .a3-action{grid-template-columns:minmax(0,1fr) 128px;margin-top:22px;gap:18px;width:100%}
+ .a3-action .image-button img{max-height:220px}
+ .a3-editorial .a3-book-grid{display:grid;grid-template-columns:43% 53%;gap:4%}
+ .a3-book-cover,.a3-book-spreads{width:100%}
+ .a3-book-spreads{margin:0}
+ .a3-book-left{gap:18px}
+ .a3-book-left .a3-book-detail{width:100%;margin:0}
+ .a3-book-grid figcaption{font-size:11px}
+ .a3-book-grid .a3-document-link{font-size:13px;line-height:1.4}
+ .a3-editorial .a3-development .a3-section-intro{margin-bottom:40px}
+ .a3-sketch-grid{column-count:2;column-gap:16px}
+ .a3-sketch-grid>figure{margin-bottom:14px}
 }
 @media(max-width:700px){
  .a3-editorial .a3-context-images{display:grid;grid-template-columns:1fr;gap:24px;width:100%;margin-top:28px}

@@ -221,7 +221,7 @@ async function render(){
   if(isPublication)showPublicationPage(publicationPage);
   scrollToDestination(hasRendered);setupReveals();markNavigation();updateScroll();
   if(p?.id==='ev-charger'){window.portfolioEVDetail?.mount();window.portfolioDock?.mount();}
-  if(p?.id==='a3-collection')window.portfolioA3Water?.mount();
+  // A³ now uses a static finish rack; no water renderer is mounted.
   if(hasRendered&&p?.id!=='ev-charger'&&p?.id!=='the-shadow-set'&&!reducedMotion&&main.animate){
     routeAnimation=main.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
   }

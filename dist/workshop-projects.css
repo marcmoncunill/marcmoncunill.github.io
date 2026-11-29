@@ -92,3 +92,6 @@
 }
 @media(max-width:600px){.experimentation>.workshop-index-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.workshop-next>span>span:last-child{transition:none;transform:none}}
+
+/* Shared next-entry navigation for all four experiments. */
+.next-experiment img{object-fit:contain;border-radius:12px}

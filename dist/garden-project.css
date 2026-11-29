@@ -1,6 +1,6 @@
 /* Rebrot: title and explanation first, a bounded portrait film alongside, then two stills and drawings. */
 .project.garden-case{padding:142px 0 0}
-.garden-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:9vw;align-items:start;padding:0 3.5vw 84px;max-width:1500px;margin-inline:auto}
+.garden-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start;padding:0 3.5vw 50px;max-width:1500px;margin-inline:auto}
 .garden-intro-copy,.garden-copy{min-width:0}
 .garden-back{display:inline-block;font-size:13px;line-height:1.4;margin-bottom:30px}
 .garden-back:hover{text-decoration:underline;text-underline-offset:4px}
@@ -10,7 +10,7 @@
 .garden-copy p:last-child{margin-bottom:0}
 .garden-copy .garden-deck{font-size:clamp(25px,2.1vw,31px);font-weight:400;line-height:1.22;letter-spacing:-.025em;margin:0 0 26px;max-width:29ch}
 .garden-author{font-size:13px;line-height:1.5;margin:28px 0 0;color:#62625b}
-.garden-film{position:relative;width:100%;max-width:420px;justify-self:end;margin:0;aspect-ratio:3/4;background:#e6e4df;border-radius:12px;overflow:hidden}
+.garden-film{position:relative;width:100%;max-width:560px;justify-self:end;margin:0;aspect-ratio:3/4;background:#e6e4df;border-radius:12px;overflow:hidden}
 .garden-film video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:3/4}
 .garden-film-status{position:absolute;left:12px;bottom:12px;right:12px;padding:12px;background:#f6f5f0;font-size:13px;line-height:1.5}
 .garden-film-status[hidden]{display:none}
@@ -46,7 +46,7 @@
  .garden-author{font-size:12px;margin-top:22px}
  .garden-copy p{font-size:16px;line-height:1.6}
  .garden-copy .garden-deck{font-size:26px;line-height:1.22;margin-bottom:22px}
- .garden-film{max-width:320px;justify-self:center}
+ .garden-film{max-width:390px;justify-self:center}
  .garden-gallery{grid-template-columns:1fr;gap:28px;padding:0 5vw 60px}
  .garden-plans{grid-template-columns:1fr;gap:32px;padding:0 5vw 54px}
  .garden-plans h2{font-size:36px;margin-bottom:22px}

@@ -22,7 +22,7 @@
 .oil-editorial .oil-document-link:hover{color:#c73825}
 .oil-editorial .oil-spread{display:grid;grid-template-columns:38% 54%;justify-content:space-between;align-items:center;margin:0 3.5vw 72px}
 .oil-editorial .oil-prototype .oil-visuals{display:flex;justify-content:center;min-width:0}
-.oil-editorial .oil-photo-prototype{width:70%;max-width:240px}
+.oil-editorial .oil-photo-prototype{width:80%;max-width:280px}
 @media(max-width:1000px) and (min-width:701px){
  .oil-editorial .oil-showcase{gap:18px;margin-bottom:64px}
  .oil-editorial .oil-introduction{grid-template-columns:38% 54%;padding-bottom:68px}
@@ -40,5 +40,5 @@
  .oil-editorial .oil-technical{grid-template-columns:1fr;gap:26px;margin:0 5vw 58px}
  .oil-editorial .oil-blueprint img{max-height:330px}
  .oil-editorial .oil-spread{grid-template-columns:1fr;gap:28px;margin:0 5vw 48px}
- .oil-editorial .oil-photo-prototype{width:52%;max-width:210px}
+ .oil-editorial .oil-photo-prototype{width:66%;max-width:250px}
 }

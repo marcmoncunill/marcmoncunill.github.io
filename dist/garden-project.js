@@ -21,7 +21,7 @@
    <div class="garden-copy"><h2 id="garden-plans-title">Plànols<br>del conjunt.</h2><p>Les vistes frontal i lateral mostren les proporcions del conjunt i les dimensions principals.</p><p>El PDF inclou els plànols de les peces i els detalls d’encaix, muntatge i fixació a la paret.</p><a class="pdf-button garden-plans-link" href="${A}rebrot-r24/planols-tecnics.pdf" target="_blank" rel="noopener" aria-label="Obrir els plànols de Rebrot en PDF, 5 pàgines, en una pestanya nova">Obrir els plànols <span aria-hidden="true">↗</span></a><p class="garden-pdf-note">PDF · 5 pàgines · 131 kB</p></div>
    <figure class="garden-plan-visual">${image('rebrot-r24/planol-general.png','Alçat frontal i perfil dret del jardí vertical, amb les cotes generals originals en mil·límetres','Rebrot · Vistes de davant i de costat · Mides en mm')}<figcaption class="garden-caption">Vistes de davant i de costat · Mides en mm</figcaption></figure>
   </section>
-  <p class="garden-credits">Textures de l’escena: <a href="https://polyhaven.com/a/painted_plaster_wall" target="_blank" rel="noopener">estuc</a> i <a href="https://polyhaven.com/a/oak_veneer_03" target="_blank" rel="noopener">roure</a> · Poly Haven.</p>
+
   ${next(productProjects[(index+1)%productProjects.length])}
  </article>`;}
  function unmount(){cleanup?.();cleanup=null;}
