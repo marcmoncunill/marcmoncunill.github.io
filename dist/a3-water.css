@@ -118,9 +118,11 @@
 .a3-editorial .project-summary{padding:24px 3.5vw 40px;grid-template-columns:34% 52%;justify-content:space-between;gap:0}
 .a3-editorial .project-section{margin:76px 0}
 .a3-editorial .a3-section-intro{grid-template-columns:42% 47%;margin-bottom:32px}
-.a3-finish-rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(14px,3vw,44px);height:150px;margin:32px 3.5vw 54px;align-items:center;user-select:none}
-.a3-finish-tap{min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
-.a3-finish-tap img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+/* The common orthographic source pixels share one scale. 508px is Kitchen's crop height.
+   Proportional flex shrink reduces every model by the same factor on narrow screens. */
+.a3-finish-rack{--rack-height:150px;display:flex;justify-content:space-between;gap:clamp(14px,3vw,44px);height:var(--rack-height);margin:32px 3.5vw 54px;align-items:center;user-select:none}
+.a3-finish-tap{flex:0 1 calc(var(--tap-width)*var(--rack-height));min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}
+.a3-finish-tap img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain}
 .a3-models-heading{margin:0}
 .a3-editorial .a3-model-row{grid-template-columns:32% 48%;margin:46px 0 76px}
 .a3-editorial .a3-model-row.is-reversed{grid-template-columns:48% 32%}
@@ -139,7 +141,7 @@
 .a3-sketch-grid .image-button img{max-height:none;object-fit:contain;mix-blend-mode:multiply}
 @media(max-width:1000px) and (min-width:701px){
  .a3-editorial .project-opening{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding-bottom:36px}
- .a3-finish-rack{height:115px;gap:12px;margin-bottom:44px}
+ .a3-finish-rack{--rack-height:115px;gap:12px;margin-bottom:44px}
  .a3-editorial .a3-model-row{grid-template-columns:34% 53%;margin-bottom:64px}
  .a3-editorial .a3-model-row.is-reversed{grid-template-columns:53% 34%}
  .a3-action{grid-template-columns:minmax(0,1fr) 140px;gap:16px}
@@ -151,7 +153,7 @@
  .a3-editorial .project-summary{padding:0 5vw 24px}
  .a3-editorial .project-section{margin:52px 0}
  .a3-editorial .a3-section-intro{margin-bottom:26px}
- .a3-finish-rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;height:104px;margin:24px 5vw 36px}
+ .a3-finish-rack{--rack-height:104px;gap:12px;margin:24px 5vw 36px}
  .a3-finish-tap:nth-child(n+6){display:none}
  .a3-editorial .a3-model-row,.a3-editorial .a3-model-row.is-reversed{gap:24px;margin:32px 0 58px}
  .a3-model-photo{width:min(84%,290px)}
