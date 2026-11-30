@@ -26,6 +26,3 @@
 @media(prefers-reduced-motion:reduce){
  .ev-detail-scene[data-motion=on]+.project-opening :is(.project-intro,.project-hero){transform:none}
 }
-@media(max-width:700px) and (orientation:portrait){
- .ev-detail-poster{object-fit:contain;background:#101010}
-}

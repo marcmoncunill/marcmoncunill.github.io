@@ -27,14 +27,12 @@
    const started=performance.now();
    const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
    if(!iw||!ih)return;
-   const w=canvas.width,h=canvas.height,contained=stage.clientWidth<=700&&h>w;
-   const scale=contained?Math.min(w/iw,h/ih):Math.max(w/iw,h/ih);
+   const w=canvas.width,h=canvas.height,scale=Math.max(w/iw,h/ih);
    const width=iw*scale,height=ih*scale,x=(w-width)/2,y=(h-height)/2;
    const whiteMix=enabled?Math.max(0,Math.min(1,(index-336)/24)):0;
    const whiteAlpha=whiteMix*whiteMix*(3-2*whiteMix);
-   // Preserve the complete render on portrait phones; desktop keeps its original crop.
-   // Paint the unused area every frame so reverse scrolling cannot leave stale pixels.
-   if(contained){context.fillStyle='#101010';context.fillRect(0,0,w,h);}
+   // Cover the viewport without distorting the supplied render. Portrait screens
+   // use a centred cinematic crop; no synthetic ambient bands or geometry.
    context.drawImage(image,x,y,width,height);
    if(whiteAlpha){context.fillStyle='rgba(255,255,255,'+whiteAlpha+')';context.fillRect(0,0,w,h);}
    if(sampleContext){
@@ -45,9 +43,7 @@
     points.forEach(([px,py],n)=>{
      const sx=Math.max(0,Math.min(iw-1,Math.floor((px-x)/scale)));
      const sy=Math.max(0,Math.min(ih-1,Math.floor((py-y)/scale)));
-     if(contained&&(px<x||px>=x+width||py<y||py>=y+height)){
-      sampleContext.fillStyle='#101010';sampleContext.fillRect(n,0,1,1);
-     }else sampleContext.drawImage(image,sx,sy,1,1,n,0,1,1);
+     sampleContext.drawImage(image,sx,sy,1,1,n,0,1,1);
     });
     const pixels=sampleContext.getImageData(0,0,4,1).data;
     const ink=values=>{
