@@ -110,3 +110,7 @@
 .oil-case .image-caption{font-size:11px;line-height:1.5}
 @media(max-width:700px){.oil-case .project-summary{padding-top:30px;padding-bottom:40px}.oil-case .project-summary h2{font-size:32px}.oil-case .project-summary p{font-size:15px}.oil-dimensions-grid{grid-template-columns:1fr;gap:36px}.oil-plan-panel img{max-height:540px}.oil-measurements{gap:20px 28px}.oil-measurements dd{font-size:32px}.oil-plan-panel .image-button,.oil-table-panel .image-button,.oil-prototype .image-button{border-radius:10px}.oil-case .image-caption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-name{will-change:auto}.project-card img{transform:none!important}.card-overlay h2{transform:none!important}*{transition-duration:.01ms!important;animation-duration:.01ms!important}.card-overlay{transition:opacity .65s ease!important}}
+
+/* Readable authorship and assembly instructions, without changing the image layouts. */
+.resin-case .opening-credit{font-size:13px;line-height:1.45}
+.shadow-case .shadow-use-steps p{font-size:15px}

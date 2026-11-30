@@ -116,6 +116,7 @@
 .a3-editorial .project-opening .project-hero{width:100%;margin:0;justify-self:end}
 .a3-editorial .project-opening .project-hero img{width:100%;height:auto;max-height:none;object-fit:contain}
 .a3-editorial .project-summary{padding:24px 3.5vw 40px;grid-template-columns:34% 52%;justify-content:space-between;gap:0}
+.a3-editorial .project-summary>div>h2{margin-bottom:24px}
 .a3-editorial .project-section{margin:76px 0}
 .a3-editorial .a3-section-intro{grid-template-columns:42% 47%;margin-bottom:32px}
 /* The common orthographic source pixels share one scale. 508px is Kitchen's crop height.
@@ -150,7 +151,7 @@
  .a3-editorial .project-opening{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:0 5vw 34px}
  .a3-editorial .project-opening .project-hero{width:100%;align-self:center}
  .a3-editorial .project-opening .project-hero img{max-height:none}
- .a3-editorial .project-summary{padding:0 5vw 24px}
+ .a3-editorial .project-summary{padding:0 5vw 24px;gap:32px}
  .a3-editorial .project-section{margin:52px 0}
  .a3-editorial .a3-section-intro{margin-bottom:26px}
  .a3-finish-rack{--rack-height:120px;gap:8px;margin:24px 3.5vw 36px}
