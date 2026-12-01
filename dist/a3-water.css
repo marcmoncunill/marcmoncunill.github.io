@@ -177,3 +177,6 @@
  .a3-editorial .a3-context-images{display:grid;grid-template-columns:1fr;gap:24px;width:100%;margin-top:28px}
  .a3-context-images>figure{width:calc(100% - 56px)}
 }
+
+.a3-editorial .a3-author-link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .18s ease}
+.a3-editorial .a3-author-link:is(:hover,:focus-visible){color:#c73825}
