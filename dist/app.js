@@ -54,7 +54,7 @@ function aboutPage(){return `<article class="about-page" aria-labelledby="about-
  <a class="about-email" href="mailto:moncunillmarc@gmail.com">moncunillmarc@gmail.com</a>
  </div><div class="about-photos" role="group" aria-label="Fotografies de Sobre mi">
  <figure>${mediaImage('about-r32/marc-taller.webp','Marc al taller, desenvolupant una lluminària',true,'(max-width:700px) 80vw, 34vw')}<figcaption>Al taller, desenvolupant una lluminària.</figcaption></figure>
- <figure class="about-portrait">${mediaImage('about-light-r39/marc-retrat.webp','Retrat de Marc Moncunill',false,'200px')}</figure>
+ <figure class="about-portrait">${mediaImage('about-portrait-r43/marc.webp','Retrat de Marc Moncunill',false,'200px')}</figure>
  </div></div>
  <section class="about-light" aria-labelledby="about-light-title">
   <div class="about-light-copy"><p class="about-light-status">Projecte en desenvolupament</p><h2 id="about-light-title">Lluminària amb nori</h2><p>Prototip de lluminària de peu amb capes d’alga nori que filtren la llum. La base i les subjeccions continuen en desenvolupament.</p></div>
