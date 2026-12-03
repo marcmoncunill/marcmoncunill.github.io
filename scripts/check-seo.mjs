@@ -41,7 +41,7 @@ export function checkSEO(){
   assert(graph['@graph'].some(n=>n['@type']==='WebSite'&&n.url===data.origin+'/'));
   const page=graph['@graph'].find(n=>n['@type']==='WebPage'||n['@type']==='ProfilePage');
   assert.equal(page.url,data.origin+p.path);
-  assert(html.includes('href="mailto:marcmoncunill@gmail.com"'),file+' contact');
+  assert(html.includes('href="mailto:moncunillmarc@gmail.com"'),file+' contact');
   assert(html.includes('href="https://www.instagram.com/marcmoncunill/"'),file+' Instagram');
   for(const [tag] of html.matchAll(/<img\b[^>]*>/g)){
    assert(attr(tag,'alt')!==undefined,file+' image without alt');

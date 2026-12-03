@@ -51,9 +51,23 @@ function aboutPage(){return `<article class="about-page" aria-labelledby="about-
  <li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li>
  <li>OrcaSlicer</li><li>Figma</li><li>AutoCAD <small>Nocions bàsiques</small></li>
  </ul></section>
- </div><div class="about-photos" role="group" aria-label="Fotografia de Sobre mi">
+ <a class="about-email" href="mailto:moncunillmarc@gmail.com">moncunillmarc@gmail.com</a>
+ </div><div class="about-photos" role="group" aria-label="Fotografies de Sobre mi">
  <figure>${mediaImage('about-r32/marc-taller.webp','Marc al taller, desenvolupant una lluminària',true,'(max-width:700px) 80vw, 34vw')}<figcaption>Al taller, desenvolupant una lluminària.</figcaption></figure>
- </div></div></article>`}
+ <figure class="about-portrait">${mediaImage('about-light-r39/marc-retrat.webp','Retrat de Marc Moncunill',false,'200px')}</figure>
+ </div></div>
+ <section class="about-light" aria-labelledby="about-light-title">
+  <div class="about-light-copy"><p class="about-light-status">Projecte en desenvolupament</p><h2 id="about-light-title">Lluminària amb nori</h2><p>Prototip de lluminària de peu amb capes d’alga nori que filtren la llum. La base i les subjeccions continuen en desenvolupament.</p></div>
+  <div class="about-light-gallery" role="region" aria-roledescription="carrusel" aria-label="Fotografies del prototip de lluminària">
+   <div class="about-light-stage"><button type="button" data-about-slide="prev" aria-label="Fotografia anterior" hidden>←</button><div class="about-light-slides">${[
+    ['general','Vista general del prototip funcional de la lluminària de peu amb nori, encesa','Vista general · Prototip a escala real'],
+    ['lateral','Vista lateral del perfil LED, el metacrilat i una peça de subjecció del prototip','Perfil i subjecció · En desenvolupament'],
+    ['capes','Detall de la llum càlida a través de les capes superposades d’alga nori','Capes de nori · Prova de llum'],
+    ['base','Detall de la subjecció inferior i la base provisional reutilitzada del prototip','Base provisional · Prova de muntatge']
+   ].map(([file,alt,caption],i)=>`<figure class="about-light-slide" role="group" aria-roledescription="diapositiva" aria-label="${i+1} de 4"${i?' hidden':''}>${mediaImage('about-light-r39/'+file+'.webp',alt,false,'(max-width:700px) calc(90vw - 88px), 440px')}<figcaption>${caption}</figcaption></figure>`).join('')}</div><button type="button" data-about-slide="next" aria-label="Fotografia següent" hidden>→</button></div>
+   <div class="about-light-controls" hidden><span class="about-light-count" aria-hidden="true">01 / 04</span></div><span class="about-light-announcement visually-hidden" role="status" aria-live="polite"></span>
+  </div>
+ </section></article>`}
 function facts(items){const ordered=[...items.filter(([label])=>label==='Autoria'),...items.filter(([label])=>label!=='Autoria')];return `<aside class="project-credits" aria-label="Crèdits del projecte">${ordered.map(([label,value])=>`<p class="project-credit${label==='Autoria'?' credit-author':''}"><span class="project-credit-label">${label}: </span>${value}</p>`).join('')}</aside>`}
 function intro(p,index){return `<div class="project-intro"><div class="project-breadcrumb"><a href="#/#${p.experiment?'experimentacio':'work'}">← ${p.experiment?'Experimentació':'Tots els projectes'}</a><span>${p.sectionLabel||(p.experiment?'Taller · Resina':String(index+1).padStart(2,'0')+' / '+String(productProjects.length).padStart(2,'0'))}</span></div><div class="project-title-row"><div><div class="eyebrow">${p.category} / ${p.year}</div><h1>${p.id==='a3-collection'?'A<sup>3</sup><br>Collection':p.display}</h1>${p.subtitle?`<p class="project-subtitle">${p.subtitle}</p>`:''}</div><p class="project-deck">${p.deck}</p></div></div>`}
 function opening(p,index,caption=''){const side=p.openingSide||(index%2?'left':'right');return `<section class="project-opening opening-image-${side}" aria-label="Presentació de ${p.title||p.display}">${intro(p,index)}<div class="project-hero${p.id==='nous-materials'?' materials-hero':''}">${p.openingVideo?mirrorMotion(p):p.openingTexture?`<div class="opening-texture" aria-hidden="true"><img src="${A+(p.openingCover||p.cover)}" alt="" loading="eager" decoding="async"></div>`:image(p.openingCover||p.cover,p.openingAlt||p.alt,caption||(p.experiment?'Conjunt de peces del taller':p.display),true)}${p.coverCredit?`<p class="opening-credit">${p.coverCredit}</p>`:''}</div></section>`}
